@@ -89,7 +89,7 @@ Run contract checks with `python -m unittest discover -s tests -v`. They use moc
 ### 测试（2026-11-01 实测）
 
 ```bash
-# 在仓库外建 venv（路径含字面反斜杠与冒号，`F:\deepseek`，venv 拒绝建在
+# 在仓库外建 venv（路径含字面反斜杠与冒号，`<workspace-root>`，venv 拒绝建在
 # 含 `:` 的路径里——这是 Python venv 对 PATH 分隔符的硬性拒绝，不是本仓缺陷）
 python3 -m venv /tmp/qone-venv
 /tmp/qone-venv/bin/pip install -e .
