@@ -21,3 +21,7 @@ jobs:
 # ci-hardening v2-desoft
       - name: Syntax check (compileall, blocking)
         run: python -m compileall -q .
+      - name: Install and run the offline check
+        run: |
+          python -m pip install .
+          make check
