@@ -1,6 +1,7 @@
 """One-shot CPU/GPU worker: release model memory when a request completes."""
 
 import contextlib
+from importlib.metadata import version
 import json
 import sys
 
@@ -23,7 +24,7 @@ def main():
         answer = result["answers"]["selection"]
     output = {"answer": {"option_id": answer["choice"], "confidence": answer["confidence"],
         "rationale": "Laya根据当前问题与选项进行了类型化比较。它不生成解释；请对照成功标准核查，分数未在个人任务上校准。"},
-        "metadata": {"checkpoint": request["checkpoint"], "revision": request.get("revision"), "laya_version": "0.4.14",
+        "metadata": {"checkpoint": request["checkpoint"], "revision": request.get("revision"), "laya_version": version("laya"),
                      "usage": result.get("usage", {}), "probabilities": answer.get("probabilities"),
                      "device": request.get("device", "cpu"), "output_kind": "choice"}}
     print(json.dumps(output, ensure_ascii=False, allow_nan=False))
